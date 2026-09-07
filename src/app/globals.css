@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — DESIGN.md token layer */
+  --color-ink: #000000;
+  --color-cream: #f2f1ed;
+  --color-border: #dbd7cd;
+  --color-stone: #737373;
+  --color-ash: #999999;
+
+  /* Fonts */
+  --font-display: var(--font-serif-display), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: var(--font-sans-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Type scale — size / line-height / letter-spacing per DESIGN.md */
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: -0.013em;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: -0.011em;
+
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--letter-spacing: -0.009em;
+
+  --text-subheading: 20px;
+  --text-subheading--line-height: 20px;
+  --text-subheading--letter-spacing: -0.03em;
+
+  --text-heading-sm: 28px;
+  --text-heading-sm--line-height: 28px;
+  --text-heading-sm--letter-spacing: -0.03em;
+
+  --text-heading: 40px;
+  --text-heading--line-height: 40px;
+  --text-heading--letter-spacing: -0.03em;
+
+  --text-display: 72px;
+  --text-display--line-height: 72px;
+  --text-display--letter-spacing: -0.03em;
+
+  /* Radius */
+  --radius-card: 28px;
+  --radius-input: 8px;
+
+  /* Layout */
+  --breakpoint-3xl: 1440px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  position: relative;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Paper-grain texture — pure CSS/SVG, no image asset. Sits above content at
+   near-zero opacity via multiply blend so it reads as canvas texture rather
+   than a visible layer. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+/* Visible keyboard focus, applied deliberately rather than removed */
+:focus-visible {
+  outline: 1.5px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
