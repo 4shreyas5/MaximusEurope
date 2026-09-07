@@ -34,7 +34,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/services"
-              className="inline-flex w-fit items-center gap-2 font-body text-body-sm font-normal text-ink underline decoration-border underline-offset-4 transition-opacity hover:opacity-70"
+              className="inline-flex w-fit items-center gap-2 font-body text-body-sm font-normal text-ink underline decoration-sand underline-offset-4 transition-opacity hover:opacity-70"
             >
               See all services <span aria-hidden="true">→</span>
             </Link>
@@ -58,18 +58,18 @@ export default function AboutPage() {
         subtitle="That is the role Maximus is built to play."
       />
 
-      <section className="pt-16 pb-16 sm:pt-20 sm:pb-20">
+      <section className="bg-bay-mist py-16 sm:py-20">
         <Container className="flex max-w-3xl flex-col gap-16">
           <div className="flex flex-col gap-4">
             <h2 className="font-display text-heading-sm font-light text-ink">Our approach</h2>
-            <p className="font-body text-body font-normal text-stone">
+            <p className="font-body text-body font-normal text-ink">
               Every engagement is built around people, performance, and possibilities: people who take
               ownership of the work, performance that is measured against agreed outcomes rather than activity, and
               an engagement structure that can change shape as the client&rsquo;s needs do. That approach is
               explained in more detail on the {" "}
               <Link
                 href="/why-maximus"
-                className="text-ink underline decoration-border underline-offset-4 transition-opacity hover:opacity-70"
+                className="text-ink underline decoration-bay-deep underline-offset-4 transition-opacity hover:opacity-70"
               >
                 Why Maximus
               </Link>{" "}
@@ -77,9 +77,9 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 border-t border-border pt-8">
+          <div className="flex flex-col gap-4 border-t border-bay/30 pt-8">
             <h2 className="font-display text-heading-sm font-light text-ink">Recruitment, done correctly</h2>
-            <p className="font-body text-body font-normal text-stone">
+            <p className="font-body text-body font-normal text-ink">
               Where recruitment is involved, Maximus sources, identifies, and screens candidates — the client
               interviews and makes the final hiring decision. It is recruitment support, not a staffing or
               manpower-supply arrangement.

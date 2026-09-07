@@ -23,7 +23,7 @@ export default function CareersPage() {
         <Container>
           <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-3">
             {careerValues.map((value) => (
-              <div key={value.name} className="flex flex-col gap-3 border-t border-border pt-6">
+              <div key={value.name} className="flex flex-col gap-3 border-t border-sand pt-6">
                 <h2 className="font-display text-subheading font-light text-ink">{value.name}</h2>
                 <p className="font-body text-body font-normal text-stone">{value.description}</p>
               </div>

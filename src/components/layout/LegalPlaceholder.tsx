@@ -16,7 +16,7 @@ export function LegalPlaceholder({
 
       <section className="pb-20 sm:pb-28">
         <Container className="max-w-3xl">
-          <div className="flex flex-col gap-3 rounded-card bg-white p-8 sm:p-10">
+          <div className="flex flex-col gap-3 rounded-card border border-sand bg-surface p-8 sm:p-10">
             <h2 className="font-display text-heading-sm font-light text-ink">
               This page is a placeholder.
             </h2>

@@ -22,13 +22,13 @@ export default function HowWeWorkPage() {
 
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <Container>
-          <div className="flex flex-col divide-y divide-border border-t border-border">
+          <div className="flex flex-col divide-y divide-sand border-t border-sand">
             {engagementSteps.map((step) => (
               <div
                 key={step.number}
                 className="flex flex-col gap-4 py-8 sm:flex-row sm:items-baseline sm:gap-10 sm:py-10"
               >
-                <span className="font-display text-heading font-light text-ash sm:w-20">
+                <span className="font-display text-heading font-light text-stone sm:w-20">
                   {step.number}
                 </span>
                 <div className="flex flex-col gap-2 sm:max-w-xl">

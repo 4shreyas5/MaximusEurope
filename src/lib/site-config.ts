@@ -13,6 +13,8 @@ export const primaryNav = [
   { label: "About", href: "/about" },
 ] as const;
 
+export type ServiceAccent = "bay" | "sand" | "coastal" | "terracotta";
+
 export type Service = {
   number: string;
   name: string;
@@ -22,6 +24,7 @@ export type Service = {
   outcome: string;
   capabilities: string[];
   detailCapabilities: string[];
+  accent: ServiceAccent;
 };
 
 export const services: Service[] = [
@@ -29,6 +32,7 @@ export const services: Service[] = [
     number: "01",
     name: "Sales BPO",
     slug: "sales-bpo",
+    accent: "bay",
     summary:
       "Outsourced sales teams that represent your brand and run your pipeline — from outbound prospecting to closing — as an extension of your own commercial function.",
     intro:
@@ -48,6 +52,7 @@ export const services: Service[] = [
     number: "02",
     name: "BPO Solutions",
     slug: "bpo-solutions",
+    accent: "sand",
     summary:
       "Business process outsourcing across back-office and operational functions, structured around your workflows so process ownership stays clear and accountable.",
     intro:
@@ -66,6 +71,7 @@ export const services: Service[] = [
     number: "03",
     name: "Call Center Services",
     slug: "call-center-services",
+    accent: "coastal",
     summary:
       "Customer operations teams handling support, service, and inbound engagement — built to protect the experience your customers expect from your brand.",
     intro:
@@ -84,6 +90,7 @@ export const services: Service[] = [
     number: "04",
     name: "Recruitment & HR Consultancy",
     slug: "recruitment-hr",
+    accent: "terracotta",
     summary:
       "We source, identify, and screen candidates against your requirements and hand you a shortlist ready for your decision — you interview, you hire, you stay in control of who joins your team.",
     intro:

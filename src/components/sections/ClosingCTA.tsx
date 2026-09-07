@@ -16,7 +16,7 @@ export function ClosingCTA({
   ctaHref = "/contact",
 }: ClosingCTAProps) {
   return (
-    <section id="contact" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+    <section id="contact" className="scroll-mt-20 bg-surface py-16 sm:py-20 lg:py-24">
       <Container className="flex flex-col items-center gap-10 text-center">
         <EditorialDivider className="w-full max-w-xs" />
 

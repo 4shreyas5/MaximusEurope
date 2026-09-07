@@ -7,7 +7,7 @@ import { MobileNav } from "./MobileNav";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 bg-cream">
+    <header className="sticky top-0 z-40 bg-ivory">
       <Container>
         <div className="flex h-16 items-center justify-between sm:h-[72px]">
           <Logo />

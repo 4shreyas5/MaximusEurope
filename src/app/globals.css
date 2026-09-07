@@ -1,12 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors — DESIGN.md token layer */
-  --color-ink: #000000;
-  --color-cream: #f2f1ed;
-  --color-border: #dbd7cd;
-  --color-stone: #737373;
-  --color-ash: #999999;
+  /* Colors — DESIGN.md token layer: warm neutral foundation + restrained
+     coastal-pastel accent system. See DESIGN.md for the full rationale. */
+
+  /* Foundation */
+  --color-ivory: #f4f1ea;
+  --color-surface: #fbf9f4;
+  --color-sand: #e7dfd0;
+  --color-ink: #171714;
+  --color-stone: #6f6c64;
+
+  /* Primary accent — Bay Green */
+  --color-bay: #789b8a;
+  --color-bay-deep: #456657;
+  --color-bay-mist: #dde8e0;
+
+  /* Secondary accent — Dusty Sand */
+  --color-dusty-sand: #d8c4a8;
+  --color-pale-sand: #eee6d8;
+
+  /* Tertiary accent — used sparingly */
+  --color-terracotta: #c58e78;
+
+  /* Supporting — used only where useful */
+  --color-coastal: #9aaeb1;
 
   /* Fonts */
   --font-display: var(--font-serif-display), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
@@ -55,7 +73,7 @@
 
 body {
   position: relative;
-  background: var(--color-cream);
+  background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-body);
 }
@@ -69,14 +87,14 @@ body::after {
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.03;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: var(--color-bay-deep);
+  color: var(--color-surface);
 }
 
 /* Visible keyboard focus, applied deliberately rather than removed */

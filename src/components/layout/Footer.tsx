@@ -7,7 +7,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-sand bg-surface">
       <Container className="flex flex-col gap-12 py-12 sm:py-16">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2 flex flex-col gap-4 sm:col-span-1">
@@ -18,7 +18,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Services" className="flex flex-col gap-3">
-            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-ash">
+            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-stone">
               Services
             </span>
             {services.map((service) => (
@@ -33,7 +33,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Company" className="flex flex-col gap-3">
-            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-ash">
+            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-stone">
               Company
             </span>
             {primaryNav.map((item) => (
@@ -60,7 +60,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Get in touch" className="flex flex-col gap-3">
-            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-ash">
+            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-stone">
               Get in touch
             </span>
             <Link
@@ -78,20 +78,20 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-col-reverse items-start gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-body text-caption font-normal text-ash">
+        <div className="flex flex-col-reverse items-start gap-4 border-t border-sand pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-body text-caption font-normal text-stone">
             © {year} MAXIMUS. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"
-              className="font-body text-caption font-normal text-ash transition-opacity hover:opacity-70"
+              className="font-body text-caption font-normal text-stone transition-opacity hover:opacity-70"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
-              className="font-body text-caption font-normal text-ash transition-opacity hover:opacity-70"
+              className="font-body text-caption font-normal text-stone transition-opacity hover:opacity-70"
             >
               Terms of Service
             </Link>

@@ -21,7 +21,7 @@ export default function InsightsPage() {
 
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <Container className="flex max-w-3xl flex-col gap-8">
-          <div className="flex flex-col gap-3 rounded-card bg-white p-8 sm:p-10">
+          <div className="flex flex-col gap-3 rounded-card border border-sand bg-surface p-8 sm:p-10">
             <h2 className="font-display text-heading-sm font-light text-ink">
               This section is still being built.
             </h2>
@@ -38,7 +38,7 @@ export default function InsightsPage() {
               {insightTopics.map((topic) => (
                 <li
                   key={topic}
-                  className="rounded-full border border-border px-5 py-2.5 font-body text-body-sm font-normal text-ink"
+                  className="rounded-full border border-sand bg-pale-sand px-5 py-2.5 font-body text-body-sm font-normal text-ink"
                 >
                   {topic}
                 </li>

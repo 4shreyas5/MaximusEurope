@@ -24,7 +24,7 @@ const pillars = [
 
 export function WhyMaximus() {
   return (
-    <section id="why-maximus" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+    <section id="why-maximus" className="scroll-mt-20 bg-bay-mist py-16 sm:py-20 lg:py-24">
       <Container className="flex flex-col gap-12">
         <SectionHeading
           eyebrow="Why Maximus"
@@ -36,13 +36,13 @@ export function WhyMaximus() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
           {pillars.map((pillar) => (
             <div key={pillar.name} className="flex flex-col gap-4">
-              <span className="font-display text-heading font-light text-ash">
+              <span className="font-display text-heading font-light text-bay-deep">
                 {pillar.number}
               </span>
               <h3 className="font-display text-subheading font-light text-ink">
                 {pillar.name}
               </h3>
-              <p className="font-body text-body font-normal text-stone">
+              <p className="font-body text-body font-normal text-ink">
                 {pillar.description}
               </p>
             </div>

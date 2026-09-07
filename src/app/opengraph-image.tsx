@@ -16,14 +16,14 @@ export default function OpengraphImage() {
           alignItems: "center",
           justifyContent: "center",
           gap: 28,
-          background: "#f2f1ed",
-          color: "#000000",
+          background: "#f4f1ea",
+          color: "#171714",
         }}
       >
         <svg width="96" height="48" viewBox="0 0 120 60" fill="none">
           <path
             d="M8 50 L34 10 L60 36 L86 10 L112 50"
-            stroke="#000000"
+            stroke="#456657"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -34,7 +34,7 @@ export default function OpengraphImage() {
             fontSize: 28,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#737373",
+            color: "#6f6c64",
           }}
         >
           Maximus

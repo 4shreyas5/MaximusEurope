@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { primaryNav } from "@/lib/site-config";
 import { Logo } from "@/components/ui/Logo";
+import { Button } from "@/components/ui/Button";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -45,7 +46,7 @@ export function MobileNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-cream"
+          className="fixed inset-0 z-50 flex flex-col bg-ivory"
         >
           <div className="flex items-center justify-between px-6 py-5">
             <Logo onClick={() => setOpen(false)} />
@@ -73,13 +74,9 @@ export function MobileNav() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              className="mt-4 rounded-full bg-ink px-[18px] py-[10px] font-body text-body-sm font-normal text-cream"
-            >
+            <Button href="/contact" variant="primary" onClick={() => setOpen(false)} className="mt-4">
               Contact
-            </Link>
+            </Button>
           </nav>
         </div>
       ) : null}

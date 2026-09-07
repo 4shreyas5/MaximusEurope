@@ -1,207 +1,216 @@
-# Handhold — Style Reference
-> warm parchment under whispered serifs — a hand-set editorial spread with zero chromatic noise, where a hairline serif at weight 200 carries all the voice.
+# Maximus — Style Reference
+> warm paper under whispered serifs — a hand-set editorial spread, now carrying a restrained coastal-pastel identity, where a hairline serif at weight 300 still carries all the voice.
 
 **Theme:** light
 
-Handhold operates in an almost purely editorial register: a warm cream canvas (#f2f1ed) replaces the SaaS-standard pure white, and a custom serif at weight 200 does all the headline work while Inter at a single weight (400) handles everything else. The palette is strictly monochrome — 0% colorfulness detected — so hierarchy is built entirely through scale, tracking, and the serif/sans contrast rather than color. Surfaces are flat with no shadows; structure comes from generous border-radius (24-32px on cards, fully pill-shaped buttons) and tight tracking on the serif. The result reads like a design studio monograph or a luxury print catalog, not a typical B2B SaaS landing page. Density stays comfortable — 4px base, 48px section gaps, 28-32px card padding — with one centered column hero that breathes.
+Maximus operates in an editorial register: a warm ivory canvas (#f4f1ea) replaces both the SaaS-standard pure white and the earlier, colder monochrome cream, and a light serif (Cormorant Garamond, weight 300) does all the headline work while Inter at a single weight (400) handles everything else. The palette is no longer strictly monochrome — it is a warm neutral editorial foundation carrying a restrained set of desaturated natural accents, led by a muted coastal green. Color here creates hierarchy, atmosphere, and brand recognition; it is never decoration for its own sake. Surfaces stay flat with no shadows; structure comes from generous border-radius (24–32px on cards, fully pill-shaped buttons), tonal surface variation between sections, and tight tracking on the serif. The result should still read like a design studio monograph or a luxury print catalog — just one with a real, memorable color identity rather than an interior in black and white.
+
+## Color Philosophy
+
+The earlier version of this system enforced strict monochrome — 0% colorfulness — on the theory that hierarchy should come entirely from scale, tracking, and serif/sans contrast. That produced a clean but flat result. The evolved rule:
+
+> Maximus uses a warm neutral editorial foundation with a restrained palette of desaturated natural accents. Color creates hierarchy, atmosphere, and brand recognition rather than decoration.
+
+Target proportions across any given page:
+
+- **65–70%** warm neutrals (ivory canvas, ink text, stone text)
+- **15–20%** white/warm-white surfaces (cards, elevated panels)
+- **8–12%** Bay Green / Mist Green (the primary brand accent, in its various strengths)
+- **3–5%** Dusty Sand, Terracotta, Coastal Blue combined (secondary and tertiary accents, used sparingly)
+
+The site should read as unmistakably colored, never as colorful. If a screenshot could be mistaken for a lifestyle or startup site, too much color has been used. If it still reads as black-and-white, not enough has landed.
 
 ## Tokens — Colors
 
+### Foundation
+
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Ink Black | `#000000` | `--color-ink-black` | Primary text, heading strokes, card borders, filled CTA backgrounds — the sole carrier of visual weight in an otherwise empty palette |
-| Paper Cream | `#f2f1ed` | `--color-paper-cream` | Page canvas, card surfaces, and the default background — warm off-white that distinguishes the brand from clinical SaaS whites |
-| Warm Border | `#dbd7cd` | `--color-warm-border` | Elevated surface, hairline dividers, and card-on-card separation — one shade deeper than the canvas to create structure without contrast |
-| Stone Gray | `#737373` | `--color-stone-gray` | Secondary body text, muted labels, subtle borders — never used for primary copy |
-| Ash Gray | `#999999` | `--color-ash-gray` | Tertiary text, helper copy, disabled states — the quietest voice in the type stack |
-| Pure White | `#ffffff` | `--color-pure-white` | Text on dark filled CTAs, occasional card surface where higher contrast is needed against the cream canvas |
+| Ink | `#171714` | `--color-ink` | Primary text, strong headings, dark sections — a warm near-black, not pure black |
+| Warm Ivory | `#f4f1ea` | `--color-ivory` | Primary page canvas — replaces the earlier, colder cream |
+| Warm White | `#fbf9f4` | `--color-surface` | Cards, elevated surfaces, and content areas that need to sit slightly apart from the ivory canvas |
+| Soft Sand | `#e7dfd0` | `--color-sand` | Borders, dividers, subtle backgrounds, secondary surfaces — one shade deeper than the canvas |
+| Stone | `#6f6c64` | `--color-stone` | Secondary and tertiary text, muted labels — never used for primary copy |
+
+### Primary Accent — Bay Green
+
+A sophisticated muted green inspired by coastal/bay environments. Natural, calm, intelligent, international, premium. Never bright emerald, corporate green, neon green, or fintech green.
+
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Bay Green | `#789b8a` | `--color-bay` | The main Maximus accent — primary CTA fills, index numbers, active accents, brand linework |
+| Deep Bay | `#456657` | `--color-bay-deep` | Stronger accent areas, CTA hover state, occasional dark-section backgrounds, dark-green typography |
+| Mist Green | `#dde8e0` | `--color-bay-mist` | Soft tinted section backgrounds, card tints, subtle visual grouping |
+
+### Secondary Accent — Dusty Sand
+
+Used sparingly for warmth and visual variation, never as a dominant surface.
+
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Dusty Sand | `#d8c4a8` | `--color-dusty-sand` | Small accent details, one service's accent identity, rare card tints |
+| Pale Sand | `#eee6d8` | `--color-pale-sand` | Very soft section or card backgrounds, paired with Dusty Sand accents |
+
+### Tertiary Accent — Muted Terracotta
+
+Not a primary brand color. Exists only to keep the palette from reading as "everything is green." Extremely sparing use: a tiny editorial marker, one small accent, a rare hover state. Never allowed to dominate a section.
+
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Muted Terracotta | `#c58e78` | `--color-terracotta` | One service's accent identity, rare decorative marks |
+
+### Supporting — Coastal Blue
+
+Optional, extremely restrained. Used only where useful — not applied by default.
+
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Coastal Blue | `#9aaeb1` | `--color-coastal` | One service's accent identity, occasional cool counterpoint to the green/sand system |
 
 ## Tokens — Typography
 
-### bureauSerif — All headlines and display text. Weight 200 is anti-convention — most editorial sites use 300-400 for serif headlines; the extra-light whisper forces the serif to feel like quiet authority rather than declaration. Line-height pinned to 1.0 creates tight, overlapping baselines that read as deliberately set rather than browser-default. Tracking locked at -0.03em across every size, tightening the letterforms into a cohesive display voice. · `--font-bureauserif`
-- **Substitute:** Cormorant Garamond (weight 300) or EB Garamond (weight 400) — no Google Font matches weight 200 exactly; Cormorant at 300 is the closest whisper-weight serif
-- **Weights:** 200
+Typography is unchanged from the original system. Color, not weight, now carries part of the hierarchy that used to rest entirely on scale and tracking — but the two-font, two-weight contract is non-negotiable.
+
+### Cormorant Garamond — All headlines and display text
+- **Weight:** 300 (the closest widely-available whisper-weight serif; do not substitute a heavier weight)
 - **Sizes:** 20px, 28px, 40px, 72px
 - **Line height:** 1.00
 - **Letter spacing:** -0.03em uniformly across all sizes
-- **OpenType features:** `"liga" on, "kern" on`
-- **Role:** All headlines and display text. Weight 200 is anti-convention — most editorial sites use 300-400 for serif headlines; the extra-light whisper forces the serif to feel like quiet authority rather than declaration. Line-height pinned to 1.0 creates tight, overlapping baselines that read as deliberately set rather than browser-default. Tracking locked at -0.03em across every size, tightening the letterforms into a cohesive display voice.
+- **Color:** Ink by default; Bay Green, Deep Bay, or Warm White/Ivory in specific brand-signature and dark-section contexts (see Components)
 
-### Inter — Body text, nav items, buttons, labels, metadata — the entire non-display UI. A single weight (400) with no bold variant keeps the sans side neutral so the serif can dominate. Tracking is slightly negative on body (-0.011em at 16px) and near-zero on small text, giving Inter a set, editorial feel rather than a default web feel. · `--font-inter`
-- **Substitute:** Inter (Google Font exact match)
-- **Weights:** 400
+### Inter — Body text, nav items, buttons, labels, metadata
+- **Weight:** 400 only — no bold, medium, or semibold
 - **Sizes:** 12px, 14px, 16px
 - **Line height:** 1.33, 1.43, 1.50
-- **Letter spacing:** -0.013em at 12px, -0.011em at 14px, -0.009em at 16px, 0em at 16px+
-- **Role:** Body text, nav items, buttons, labels, metadata — the entire non-display UI. A single weight (400) with no bold variant keeps the sans side neutral so the serif can dominate. Tracking is slightly negative on body (-0.011em at 16px) and near-zero on small text, giving Inter a set, editorial feel rather than a default web feel.
+- **Letter spacing:** -0.013em at 12px, -0.011em at 14px, -0.009em at 16px
+- **Color:** Ink for primary copy, Stone for secondary/tertiary copy, Warm White/Ivory on dark or saturated accent backgrounds
 
 ### Type Scale
 
 | Role | Size | Line Height | Letter Spacing | Token |
 |------|------|-------------|----------------|-------|
-| caption | 12px | 16 | -0.01px | `--text-caption` |
-| body-sm | 14px | 20 | -0.11px | `--text-body-sm` |
-| body | 16px | 24 | -0.18px | `--text-body` |
-| subheading | 20px | 20 | -0.6px | `--text-subheading` |
-| heading-sm | 28px | 28 | -0.84px | `--text-heading-sm` |
-| heading | 40px | 40 | -1.2px | `--text-heading` |
-| display | 72px | 72 | -2.16px | `--text-display` |
+| caption | 12px | 16 | -0.013em | `--text-caption` |
+| body-sm | 14px | 20 | -0.011em | `--text-body-sm` |
+| body | 16px | 24 | -0.009em | `--text-body` |
+| subheading | 20px | 20 | -0.03em | `--text-subheading` |
+| heading-sm | 28px | 28 | -0.03em | `--text-heading-sm` |
+| heading | 40px | 40 | -0.03em | `--text-heading` |
+| display | 72px | 72 | -0.03em | `--text-display` |
 
 ## Tokens — Spacing & Shapes
 
-**Base unit:** 4px
+Unchanged from the original system.
 
-**Density:** comfortable
-
-### Spacing Scale
-
-| Name | Value | Token |
-|------|-------|-------|
-| 4 | 4px | `--spacing-4` |
-| 8 | 8px | `--spacing-8` |
-| 12 | 12px | `--spacing-12` |
-| 16 | 16px | `--spacing-16` |
-| 20 | 20px | `--spacing-20` |
-| 24 | 24px | `--spacing-24` |
-| 28 | 28px | `--spacing-28` |
-| 32 | 32px | `--spacing-32` |
-| 40 | 40px | `--spacing-40` |
-| 48 | 48px | `--spacing-48` |
-| 72 | 72px | `--spacing-72` |
-| 80 | 80px | `--spacing-80` |
-| 128 | 128px | `--spacing-128` |
+**Base unit:** 4px · **Density:** comfortable
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
 | tags | 9999px |
-| cards | 24-32px |
+| cards | 24–32px |
 | inputs | 8px |
 | buttons | 9999px |
 
 ### Layout
 
 - **Page max-width:** 1200px
-- **Section gap:** 48px
-- **Card padding:** 28-32px
+- **Section gap:** 48px+
+- **Card padding:** 28–32px
 - **Element gap:** 16px
 
 ## Components
 
 ### Primary Filled CTA Button
-**Role:** The only high-contrast action element in the system
+**Role:** The primary brand action
 
-Black (#000000) background, white (#ffffff) text in Inter 14px weight 400, fully pill-shaped radius (9999px), padding 10px 18px. No border, no shadow. The rounded-pill geometry on a monochrome button is the signature action style — it feels like a physical stamp pressed onto the cream page.
+Bay Green (`#789b8a`) background, Warm White (`#fbf9f4`) text, Inter 14px weight 400, fully pill-shaped radius (9999px), padding 10px 18px. Hover state deepens to Deep Bay (`#456657`). No border, no shadow. Ink remains available as an alternate treatment inside dark sections, but Bay Green is now the default brand CTA everywhere else. Never more than two CTA treatments visible on one screen.
+
+### Secondary / Ghost Button
+**Role:** Secondary actions alongside a primary CTA
+
+Warm Ivory or transparent background, Ink text, Inter 14px weight 400, Soft Sand border, pill-shaped radius. Hover darkens the border toward Ink. No fill, no shadow.
 
 ### Ghost Navigation Link
 **Role:** Top-level nav items and inline links
 
-Inter 14px weight 400, text color #000000, no underline by default. The 8px radius from the border-radius data applies to any underline or indicator treatment. Sits directly on the cream canvas with no background.
-
-### Top Announcement Bar
-**Role:** Slim system message across the page top
-
-Full-width strip, Inter 12-14px weight 400, #000000 text, no background fill (transparent over canvas). Tight vertical padding (~8px). The bar is flush with the page edges — no inset, no separation from the cream canvas.
+Inter 14px weight 400, Ink text, no underline by default. Sits directly on the canvas with no background.
 
 ### Editorial Display Headline
 **Role:** Hero and section titles
 
-bureauSerif weight 200, sizes 40-72px, line-height 1.0, letter-spacing -0.03em. Centered alignment. The extra-light weight at large sizes with tight tracking creates a whisper-quiet, hand-set feel that is the system's defining visual choice.
-
-### Body Subtitle
-**Role:** Supporting copy under headlines
-
-Inter 16px weight 400, color #000000, line-height 1.5, letter-spacing -0.009em. Centered beneath display headlines. No muted color — even subtitle copy stays full black, letting the serif/sans contrast and size do the hierarchy work.
-
-### Partner Logo Strip
-**Role:** Social proof row beneath hero
-
-Horizontal row of monochrome brand logos (aikido, Parim, LIVEFORCE, finbite, ParcelTracker), Inter 16px wordmarks or grayscale SVG marks. Even spacing (~32-40px column gap), centered on the cream canvas. Logos are rendered in #000000 — no color treatment.
+Cormorant Garamond weight 300, sizes 40–72px, line-height 1.0, letter-spacing -0.03em. Ink by default; reversed to Warm White/Ivory in the one strategic dark section per page.
 
 ### Card Surface
 **Role:** Content cards and feature blocks
 
-Background #ffffff (one step up from the cream canvas), border-radius 24-32px, padding 28-32px. No shadow, no border. The large radius is a signature choice — cards read as soft, rounded slabs rather than sharp panels.
+Background Warm White by default, occasionally Mist Green, Pale Sand, or Ivory where it creates deliberate grouping (never randomly assigned). Border-radius 24–32px, padding 28–32px. No shadow. Where a card's fill is close in tone to its section background, add a 1px Soft Sand hairline to keep the edge legible — the only case where a border is required rather than optional.
+
+### Signature Mark
+**Role:** The Maximus M-line brand device
+
+A single hairline stroke tracing the geometry of the M initial (see `SignatureMark`). Rendered in one of four treatments depending on context:
+- **A — Bay Green hairline:** the default brand-forward treatment (dividers, service accents)
+- **B — Deep Bay hairline:** dark or high-contrast contexts
+- **C — Ink hairline:** neutral utility contexts (header/footer logo lockup)
+- **D — Mist Green fill with Bay Green linework:** background geometry, larger compositions
+
+Used deliberately — a hero crest, a divider, a section transition, a footer detail — never as filler illustration repeated without purpose.
 
 ### Navigation Bar
 **Role:** Persistent top navigation
 
-Transparent background over the cream canvas. Logo left, nav links and sign-in right. Inter 14px weight 400, #000000. Minimal height (~56-64px), no bottom border, no background fill — it floats on the canvas.
-
-### Sign In Link
-**Role:** Secondary nav action
-
-Inter 14px weight 400, #000000 text, no background, no border. Positioned right-aligned in the nav bar. Visual weight equal to a nav link — there is no separate 'button' treatment for sign-in.
+Transparent/Ivory background. Logo left, nav links and primary CTA right. Inter 14px weight 400, Ink text. Minimal height (~56–72px), no bottom border, no shadow.
 
 ## Do's and Don'ts
 
 ### Do
-- Use bureauSerif weight 200 for all headlines — never substitute a heavier serif weight; the whisper is the identity
-- Use Inter weight 400 exclusively for all non-display text — do not introduce bold, medium, or semibold variants
-- Set serif headline line-height to exactly 1.0 — this creates the tight, overlapping editorial baseline that defines the display voice
-- Apply -0.03em letter-spacing to all serif text regardless of size — the uniform tracking is what makes the serif feel cohesive across the scale
-- Use #f2f1ed as the page canvas — never pure white #ffffff for page backgrounds; the warm cream is the brand's foundation
-- Build component separation through radius (24-32px) and whitespace, not shadows or borders — the system is deliberately shadow-free
-- Use pill-shaped (9999px radius) buttons for all actions — no sharp or subtly-rounded buttons exist in this system
+- Use Cormorant Garamond weight 300 for all headlines — never substitute a heavier serif weight
+- Use Inter weight 400 exclusively for all non-display text
+- Set serif headline line-height to exactly 1.0, tracking to -0.03em, uniformly across sizes
+- Use Warm Ivory as the default page canvas; vary section backgrounds deliberately between Ivory, Warm White, Mist Green, and Pale Sand to create an editorial sequence rather than one continuous canvas
+- Use Bay Green as the primary brand accent — CTAs, index numbers, signature linework, one deliberate feature card per grouping
+- Reserve Deep Bay, Dusty Sand, Terracotta, and Coastal Blue for smaller, more occasional accents; never let a secondary or tertiary accent dominate a section
+- Keep exactly one strong dark section per page (Ink or Deep Bay background) — it is what makes the surrounding pastel sections read as intentional
+- Build component separation through radius, whitespace, and tonal surface variation rather than shadows
+- Use pill-shaped (9999px radius) buttons for all actions
 
 ### Don't
-- Do not introduce any chromatic color — the palette is 0% colorful by design; adding blue, red, or green breaks the editorial register
-- Do not use bold or semibold weights in either font family — the system speaks at exactly one weight per family
-- Do not set serif line-height above 1.0 — relaxed leading destroys the tight editorial feel
-- Do not use #ffffff as a page or section background — the warm cream is non-negotiable; white is reserved for card surfaces and button text
-- Do not add drop shadows, glows, or any elevation effects — the flat surface treatment is a core principle
-- Do not use borders thinner than 1px or lighter than #dbd7cd for structural separation — rely on radius and whitespace instead
-- Do not mix serif and sans within a single text block — headings are serif, body is sans, and the boundary between them should be absolute
+- Do not turn the site colorful — target 8–12% Bay Green/Mist Green and 3–5% secondary/tertiary accents combined; the rest stays warm neutral
+- Do not use bold or semibold weights in either font family
+- Do not set serif line-height above 1.0
+- Do not use pure black (#000000) or pure white (#ffffff) as primary tokens — Ink and Warm White are warmer, deliberately off-pure
+- Do not add drop shadows, glows, glassmorphism, or gradients
+- Do not assign accent colors randomly — each use should create grouping or hierarchy (one service, one card, one moment)
+- Do not make more than one section per page strongly dark — it stops being strategic and starts being a dark theme
+- Do not put pastel text on a pastel background without checking contrast; pastels are for surfaces, shapes, borders, and accents, not for primary reading text
+- Do not mix serif and sans within a single text block
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Canvas | `#f2f1ed` | Full page background — warm cream base |
-| 1 | Card | `#ffffff` | Cards and elevated panels that need a clean white against the cream |
-| 2 | Ink Surface | `#000000` | Filled CTA buttons and dark UI blocks |
+| 0 | Canvas | `#f4f1ea` | Full page background — warm ivory base |
+| 0.5 | Tinted canvas | `#dde8e0` / `#eee6d8` | Section-level variation — Mist Green or Pale Sand bands between neutral sections |
+| 1 | Card | `#fbf9f4` | Default card and panel surface |
+| 1.5 | Tinted card | `#dde8e0` / `#eee6d8` / `#f4f1ea` | Deliberate card grouping within a section |
+| 2 | Dark surface | `#171714` / `#456657` | The one strategic dark section per page |
 
 ## Elevation
 
-No shadows anywhere. Structure is built entirely through color contrast between the cream canvas, white card surfaces, and black ink. Borders are used sparingly — the design relies on generous radius (24-32px) and whitespace to define component boundaries rather than elevation or drop shadows.
+No shadows anywhere. Structure is built through tonal contrast between ivory, warm-white, tinted (mist/sand), and dark surfaces, plus generous radius and whitespace. A hairline Soft Sand border is used only where a surface would otherwise be indistinguishable from what sits behind it.
 
 ## Imagery
 
-Visuals are minimal and decorative rather than informational. The hero is anchored by a flowing blue-and-gold ribbon/wave illustration that spans the full width — it is the only chromatic element on the page and reads as a brand signature rather than a product screenshot. Below the hero, a single row of monochrome partner logos provides social proof. There is no product photography, no UI screenshots, and no lifestyle imagery on the visible page. The system defaults to pure typography on a cream canvas, with the wave illustration serving as the single expressive accent.
+Visuals stay minimal and abstract rather than photographic. The Maximus signature mark — in its four treatments — is the site's one recurring visual device: a hero composition, a section divider, background geometry. If real photography is ever introduced, it should be candid rather than staged, warm and naturally lit, and free of stock-photo clichés (handshakes, boardrooms, headset call-center shots, people pointing at charts). Abstract design is preferred over generic stock photography — the site should never fabricate a look of documentary proof it doesn't have.
 
 ## Layout
 
-Centered single-column hero with a serif display headline, Inter subtitle, and a single filled CTA button — all stacked and center-aligned with generous vertical breathing room. The hero sits on a full-width cream canvas with no visual frame. Below, a decorative blue/gold wave illustration spans edge-to-edge as a section divider. Content then flows in alternating centered bands: a partner logo strip, likely followed by feature sections in stacked or two-column layouts. The overall rhythm is spacious and editorial — wide section gaps (48px+), no sidebars, no multi-column grids in the visible region. Navigation is a minimal top bar with logo left, links right, transparent over the cream canvas.
-
-## Agent Prompt Guide
-
-**Quick Color Reference**
-- Text: #000000
-- Background: #f2f1ed
-- Card surface: #ffffff
-- Border: #dbd7cd
-- Muted text: #737373
-- primary action: #000000 (filled action)
-
-**3 Example Component Prompts**
-
-1. Create a hero section: #f2f1ed canvas, centered layout. Display headline at 72px bureauSerif weight 200, #000000, line-height 1.0, letter-spacing -2.16px. Subtitle at 16px Inter weight 400, #000000, centered. Primary CTA button: #000000 background, #ffffff text at 14px Inter weight 400, 9999px radius, 10px 18px padding, no shadow.
-
-2. Create a feature card: #ffffff background, 32px border-radius, 32px padding. No shadow, no border. Headline at 28px bureauSerif weight 200, #000000, line-height 1.0, letter-spacing -0.84px. Body text at 16px Inter weight 400, #000000, line-height 1.5. A 24px gap between the headline and body.
-
-3. Create a partner logo strip: full-width row on #f2f1ed canvas, 5 monochrome #000000 logos, centered with 40px gap between each, no labels, 48px vertical padding above and below.
+Centered or asymmetric editorial compositions depending on section — the hero and closing CTA read centered; sections built around a visual device (like the hero composition) may extend that device asymmetrically beyond the text column. Sections should feel like a sequence of distinct editorial spreads: each with its own surface tone, not one continuous canvas. Wide section gaps (48px+), no sidebars, no dense multi-column grids. Navigation is a minimal top bar with logo left, links and primary CTA right.
 
 ## Typographic Philosophy
 
-The system enforces a strict two-font, two-weight contract: bureauSerif at 200 for display, Inter at 400 for everything else. This is not a limitation — it is a design statement. By refusing to add weight variants, the serif's whisper-weight becomes the loudest thing on the page, and the sans's neutrality becomes invisible. An AI agent building new pages must not introduce 500/600/700 weights to create emphasis — emphasis comes from font family switching, size stepping, and tracking adjustment only.
-
-## Similar Brands
-
-- **Linear** — Same monochrome restraint with a single warm-tinted surface and serif/sans typographic contrast — though Linear leans darker
-- **Pitch** — Editorial typography with custom serif headlines over a neutral canvas, comfortable density, and rounded card geometry
-- **Vercel** — Extreme minimalism with near-zero color palette, generous whitespace, and large display typography as the primary visual element
-- **Stripe** — Comfortable spacing rhythm, centered hero patterns, and the use of subtle warm neutrals instead of pure black/white
+Unchanged: bureauSerif-class display at 300, Inter at 400, everything else. Color is now the second lever — alongside family, size, and tracking — used to build emphasis. It is never a substitute for weight: a Bay Green word in the body copy still sits at Inter 400, never bold.
 
 ## Quick Start
 
@@ -209,82 +218,46 @@ The system enforces a strict two-font, two-weight contract: bureauSerif at 200 f
 
 ```css
 :root {
-  /* Colors */
-  --color-ink-black: #000000;
-  --color-paper-cream: #f2f1ed;
-  --color-warm-border: #dbd7cd;
-  --color-stone-gray: #737373;
-  --color-ash-gray: #999999;
-  --color-pure-white: #ffffff;
+  /* Foundation */
+  --color-ink: #171714;
+  --color-ivory: #f4f1ea;
+  --color-surface: #fbf9f4;
+  --color-sand: #e7dfd0;
+  --color-stone: #6f6c64;
 
-  /* Typography — Font Families */
-  --font-bureauserif: 'bureauSerif', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Bay Green — primary accent */
+  --color-bay: #789b8a;
+  --color-bay-deep: #456657;
+  --color-bay-mist: #dde8e0;
 
-  /* Typography — Scale */
-  --text-caption: 12px;
-  --leading-caption: 16;
-  --tracking-caption: -0.01px;
-  --text-body-sm: 14px;
-  --leading-body-sm: 20;
-  --tracking-body-sm: -0.11px;
-  --text-body: 16px;
-  --leading-body: 24;
-  --tracking-body: -0.18px;
-  --text-subheading: 20px;
-  --leading-subheading: 20;
-  --tracking-subheading: -0.6px;
-  --text-heading-sm: 28px;
-  --leading-heading-sm: 28;
-  --tracking-heading-sm: -0.84px;
-  --text-heading: 40px;
-  --leading-heading: 40;
-  --tracking-heading: -1.2px;
-  --text-display: 72px;
-  --leading-display: 72;
-  --tracking-display: -2.16px;
+  /* Dusty Sand — secondary accent */
+  --color-dusty-sand: #d8c4a8;
+  --color-pale-sand: #eee6d8;
 
-  /* Typography — Weights */
-  --font-weight-extralight: 200;
+  /* Terracotta — tertiary, sparing use */
+  --color-terracotta: #c58e78;
+
+  /* Coastal Blue — supporting, sparing use */
+  --color-coastal: #9aaeb1;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --text-caption: 12px; --leading-caption: 16px; --tracking-caption: -0.013em;
+  --text-body-sm: 14px; --leading-body-sm: 20px; --tracking-body-sm: -0.011em;
+  --text-body: 16px; --leading-body: 24px; --tracking-body: -0.009em;
+  --text-subheading: 20px; --leading-subheading: 20px; --tracking-subheading: -0.03em;
+  --text-heading-sm: 28px; --leading-heading-sm: 28px; --tracking-heading-sm: -0.03em;
+  --text-heading: 40px; --leading-heading: 40px; --tracking-heading: -0.03em;
+  --text-display: 72px; --leading-display: 72px; --tracking-display: -0.03em;
+
+  --font-weight-light: 300;
   --font-weight-regular: 400;
 
-  /* Spacing */
-  --spacing-unit: 4px;
-  --spacing-4: 4px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
-  --spacing-24: 24px;
-  --spacing-28: 28px;
-  --spacing-32: 32px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-72: 72px;
-  --spacing-80: 80px;
-  --spacing-128: 128px;
-
-  /* Layout */
-  --page-max-width: 1200px;
-  --section-gap: 48px;
-  --card-padding: 28-32px;
-  --element-gap: 16px;
-
-  /* Border Radius */
-  --radius-lg: 8px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 32px;
-
-  /* Named Radii */
-  --radius-tags: 9999px;
   --radius-cards: 24-32px;
   --radius-inputs: 8px;
   --radius-buttons: 9999px;
-
-  /* Surfaces */
-  --surface-canvas: #f2f1ed;
-  --surface-card: #ffffff;
-  --surface-ink-surface: #000000;
 }
 ```
 
@@ -292,59 +265,34 @@ The system enforces a strict two-font, two-weight contract: bureauSerif at 200 f
 
 ```css
 @theme {
-  /* Colors */
-  --color-ink-black: #000000;
-  --color-paper-cream: #f2f1ed;
-  --color-warm-border: #dbd7cd;
-  --color-stone-gray: #737373;
-  --color-ash-gray: #999999;
-  --color-pure-white: #ffffff;
+  --color-ink: #171714;
+  --color-ivory: #f4f1ea;
+  --color-surface: #fbf9f4;
+  --color-sand: #e7dfd0;
+  --color-stone: #6f6c64;
 
-  /* Typography */
-  --font-bureauserif: 'bureauSerif', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-bay: #789b8a;
+  --color-bay-deep: #456657;
+  --color-bay-mist: #dde8e0;
 
-  /* Typography — Scale */
-  --text-caption: 12px;
-  --leading-caption: 16;
-  --tracking-caption: -0.01px;
-  --text-body-sm: 14px;
-  --leading-body-sm: 20;
-  --tracking-body-sm: -0.11px;
-  --text-body: 16px;
-  --leading-body: 24;
-  --tracking-body: -0.18px;
-  --text-subheading: 20px;
-  --leading-subheading: 20;
-  --tracking-subheading: -0.6px;
-  --text-heading-sm: 28px;
-  --leading-heading-sm: 28;
-  --tracking-heading-sm: -0.84px;
-  --text-heading: 40px;
-  --leading-heading: 40;
-  --tracking-heading: -1.2px;
-  --text-display: 72px;
-  --leading-display: 72;
-  --tracking-display: -2.16px;
+  --color-dusty-sand: #d8c4a8;
+  --color-pale-sand: #eee6d8;
 
-  /* Spacing */
-  --spacing-4: 4px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
-  --spacing-24: 24px;
-  --spacing-28: 28px;
-  --spacing-32: 32px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-72: 72px;
-  --spacing-80: 80px;
-  --spacing-128: 128px;
+  --color-terracotta: #c58e78;
+  --color-coastal: #9aaeb1;
 
-  /* Border Radius */
-  --radius-lg: 8px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 32px;
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --text-caption: 12px; --text-caption--line-height: 16px; --text-caption--letter-spacing: -0.013em;
+  --text-body-sm: 14px; --text-body-sm--line-height: 20px; --text-body-sm--letter-spacing: -0.011em;
+  --text-body: 16px; --text-body--line-height: 24px; --text-body--letter-spacing: -0.009em;
+  --text-subheading: 20px; --text-subheading--line-height: 20px; --text-subheading--letter-spacing: -0.03em;
+  --text-heading-sm: 28px; --text-heading-sm--line-height: 28px; --text-heading-sm--letter-spacing: -0.03em;
+  --text-heading: 40px; --text-heading--line-height: 40px; --text-heading--letter-spacing: -0.03em;
+  --text-display: 72px; --text-display--line-height: 72px; --text-display--letter-spacing: -0.03em;
+
+  --radius-card: 28px;
+  --radius-input: 8px;
 }
 ```

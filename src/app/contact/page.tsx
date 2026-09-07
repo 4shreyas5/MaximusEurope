@@ -15,9 +15,9 @@ export default function ContactPage() {
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
           <div className="flex flex-col gap-6 lg:pt-4">
-            <SignatureMark className="h-6 w-12 text-stone" />
+            <SignatureMark className="h-6 w-12 text-bay" />
 
-            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-stone">
+            <span className="font-body text-caption font-normal uppercase tracking-[0.12em] text-bay-deep">
               Contact
             </span>
 
@@ -34,7 +34,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="rounded-card bg-white p-8 sm:p-10">
+          <div className="rounded-card bg-surface p-8 sm:p-10">
             <ContactForm />
           </div>
         </div>

@@ -20,13 +20,14 @@ export default function WhyMaximusPage() {
         subtitle="Outsourcing only works when the partner behaves like part of your team. These are the standards every Maximus engagement is held to."
       />
 
-      <section className="pb-16 sm:pb-20 lg:pb-24">
+      <section className="bg-bay-mist py-16 sm:py-20 lg:py-24">
         <Container>
           <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
             {whyReasons.map((reason) => (
-              <div key={reason.name} className="flex flex-col gap-3 border-t border-border pt-6">
+              <div key={reason.name} className="flex flex-col gap-3">
+                <span className="h-1 w-8 rounded-full bg-bay" aria-hidden="true" />
                 <h2 className="font-display text-subheading font-light text-ink">{reason.name}</h2>
-                <p className="font-body text-body font-normal text-stone">{reason.description}</p>
+                <p className="font-body text-body font-normal text-ink">{reason.description}</p>
               </div>
             ))}
           </div>

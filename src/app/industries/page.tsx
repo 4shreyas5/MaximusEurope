@@ -11,6 +11,8 @@ export const metadata = buildMetadata({
   path: "/industries",
 });
 
+const tints = ["bg-bay-mist", "bg-pale-sand", "bg-coastal/15"];
+
 export default function IndustriesPage() {
   return (
     <>
@@ -22,11 +24,14 @@ export default function IndustriesPage() {
 
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <Container>
-          <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
-            {industryDetails.map((industry) => (
-              <div key={industry.name} className="flex flex-col gap-3 border-t border-border pt-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {industryDetails.map((industry, index) => (
+              <div
+                key={industry.name}
+                className={`flex flex-col gap-3 rounded-card p-6 ${tints[index % tints.length]}`}
+              >
                 <h2 className="font-display text-subheading font-light text-ink">{industry.name}</h2>
-                <p className="font-body text-body font-normal text-stone">{industry.description}</p>
+                <p className="font-body text-body-sm font-normal text-ink">{industry.description}</p>
               </div>
             ))}
           </div>

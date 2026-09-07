@@ -5,7 +5,7 @@ import { commitments } from "@/lib/site-config";
 export function PerformanceSection() {
   return (
     <section className="py-16 sm:py-20 lg:py-24">
-      <Container className="flex flex-col gap-12 rounded-card bg-white p-8 sm:p-12">
+      <Container className="flex flex-col gap-12 rounded-card border-t-2 border-t-bay bg-surface p-8 sm:p-12">
         <SectionHeading
           eyebrow="Performance, measured"
           title="How we hold ourselves accountable."
@@ -16,9 +16,12 @@ export function PerformanceSection() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
           {commitments.map((commitment) => (
             <div key={commitment.name} className="flex flex-col gap-2">
-              <h3 className="font-body text-body font-normal text-ink">
-                {commitment.name}
-              </h3>
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-bay" aria-hidden="true" />
+                <h3 className="font-body text-body font-normal text-ink">
+                  {commitment.name}
+                </h3>
+              </div>
               <p className="font-body text-body-sm font-normal text-stone">
                 {commitment.description}
               </p>

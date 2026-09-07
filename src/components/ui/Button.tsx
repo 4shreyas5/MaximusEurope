@@ -9,7 +9,7 @@ type BaseProps = {
 
 type ButtonAsLink = BaseProps & {
   href: string;
-  onClick?: never;
+  onClick?: () => void;
 };
 
 type ButtonAsButton = BaseProps & {
@@ -24,8 +24,11 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full px-[18px] py-[10px] font-body text-body-sm font-normal transition-colors duration-200";
 
 const variants = {
-  primary: "bg-ink text-cream hover:bg-stone",
-  ghost: "bg-transparent text-ink border border-border hover:border-ink",
+  // Bay Green itself is too light to carry Warm White text at AA contrast, so
+  // the filled CTA uses Deep Bay as its base — Bay Green appears elsewhere
+  // (numerals, linework, tints) where it isn't required to carry small text.
+  primary: "bg-bay-deep text-surface hover:brightness-90",
+  ghost: "bg-transparent text-ink border border-sand hover:border-ink",
 };
 
 export function Button(props: ButtonProps) {
@@ -34,7 +37,7 @@ export function Button(props: ButtonProps) {
 
   if ("href" in props && props.href) {
     return (
-      <Link href={props.href} className={classes}>
+      <Link href={props.href} onClick={props.onClick} className={classes}>
         {children}
       </Link>
     );
