@@ -1,31 +1,29 @@
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Container } from "@/components/ui/Container";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { industryDetails } from "@/lib/site-config";
 import { buildMetadata } from "@/lib/seo";
-
-export const metadata = buildMetadata({
-  title: "Industries",
-  description:
-    "The kinds of businesses Maximus is built to work with — sector by sector, without assuming a fixed template.",
-  path: "/industries",
-});
+import { assertLocale, getDictionary } from "@/lib/i18n";
 
 const tints = ["bg-bay-mist", "bg-pale-sand", "bg-coastal/15"];
 
-export default function IndustriesPage() {
+export async function generateMetadata({ params }: PageProps<"/[lang]/industries">) {
+  const lang = assertLocale((await params).lang);
+  const t = getDictionary(lang).industries.page;
+  return buildMetadata({ lang, title: t.metaTitle, description: t.metaDescription, path: "/industries" });
+}
+
+export default async function IndustriesPage({ params }: PageProps<"/[lang]/industries">) {
+  const lang = assertLocale((await params).lang);
+  const t = getDictionary(lang).industries.page;
+
   return (
     <>
-      <PageIntro
-        eyebrow="Industries"
-        title="Built to work across sectors."
-        subtitle="Every engagement is shaped by your operating model rather than a fixed industry template. These are the kinds of businesses that tend to be the best fit."
-      />
+      <PageIntro eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <Container>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {industryDetails.map((industry, index) => (
+            {t.details.map((industry, index) => (
               <div
                 key={industry.name}
                 className={`flex flex-col gap-3 rounded-card p-6 ${tints[index % tints.length]}`}
@@ -38,10 +36,7 @@ export default function IndustriesPage() {
         </Container>
       </section>
 
-      <ClosingCTA
-        title="Don't see your sector listed?"
-        subtitle="Our engagements are built around your operating model, not a fixed industry list — tell us about your business."
-      />
+      <ClosingCTA lang={lang} title={t.cta.title} subtitle={t.cta.subtitle} />
     </>
   );
 }

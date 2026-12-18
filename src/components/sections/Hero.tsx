@@ -1,9 +1,13 @@
+import { Fragment } from "react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SignatureMark } from "@/components/ui/SignatureMark";
+import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
 import { HeroVisual } from "./HeroVisual";
 
-export function Hero() {
+export function Hero({ lang }: { lang: Locale }) {
+  const t = getDictionary(lang).home.hero;
+
   return (
     <section className="relative overflow-hidden">
       {/* Desktop composition — asymmetric, bleeds past the content grid */}
@@ -14,22 +18,22 @@ export function Hero() {
         <span className="sr-only">Maximus</span>
 
         <h1 className="max-w-3xl text-balance font-display text-heading font-light text-ink sm:text-display">
-          Business solutions
-          <br />
-          built for performance.
+          {t.titleLines.map((line, index) => (
+            <Fragment key={line}>
+              {line}
+              {index < t.titleLines.length - 1 ? <br /> : null}
+            </Fragment>
+          ))}
         </h1>
 
-        <p className="max-w-lg text-balance font-body text-body font-normal text-ink">
-          Sales outsourcing, BPO, customer operations and recruitment solutions
-          designed to help organizations scale internationally.
-        </p>
+        <p className="max-w-lg text-balance font-body text-body font-normal text-ink">{t.body}</p>
 
         <div className="mt-2 flex flex-col items-center gap-4 sm:flex-row">
-          <Button href="/contact" variant="primary">
-            Talk to Maximus
+          <Button href={localizePath(lang, "/contact")} variant="primary">
+            {t.primaryCta}
           </Button>
           <Button href="#services" variant="ghost">
-            Explore Solutions
+            {t.secondaryCta}
           </Button>
         </div>
 

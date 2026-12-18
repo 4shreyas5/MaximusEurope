@@ -1,10 +1,13 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/site-config";
+import { assertLocale, getDictionary } from "@/lib/i18n";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = assertLocale((await params).lang);
+  const tagline = getDictionary(lang).meta.tagline;
+
   return new ImageResponse(
     (
       <div
@@ -49,7 +52,7 @@ export default function OpengraphImage() {
             lineHeight: 1.1,
           }}
         >
-          {siteConfig.tagline}
+          {tagline}
         </span>
       </div>
     ),

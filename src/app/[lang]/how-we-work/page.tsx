@@ -1,35 +1,33 @@
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Container } from "@/components/ui/Container";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { engagementSteps } from "@/lib/site-config";
 import { buildMetadata } from "@/lib/seo";
+import { assertLocale, getDictionary } from "@/lib/i18n";
 
-export const metadata = buildMetadata({
-  title: "How We Work",
-  description:
-    "The Maximus engagement process — from understanding your business to designing, executing, and improving the operation.",
-  path: "/how-we-work",
-});
+export async function generateMetadata({ params }: PageProps<"/[lang]/how-we-work">) {
+  const lang = assertLocale((await params).lang);
+  const t = getDictionary(lang).howPage;
+  return buildMetadata({ lang, title: t.metaTitle, description: t.metaDescription, path: "/how-we-work" });
+}
 
-export default function HowWeWorkPage() {
+export default async function HowWeWorkPage({ params }: PageProps<"/[lang]/how-we-work">) {
+  const lang = assertLocale((await params).lang);
+  const t = getDictionary(lang).howPage;
+
   return (
     <>
-      <PageIntro
-        eyebrow="How we work"
-        title="A clear path from first conversation to live operation."
-        subtitle="No engagement starts from a generic playbook. Each one is scoped, staffed, and reviewed against your business specifically."
-      />
+      <PageIntro eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <Container>
           <div className="flex flex-col divide-y divide-sand border-t border-sand">
-            {engagementSteps.map((step) => (
+            {t.steps.map((step, index) => (
               <div
-                key={step.number}
+                key={step.name}
                 className="flex flex-col gap-4 py-8 sm:flex-row sm:items-baseline sm:gap-10 sm:py-10"
               >
                 <span className="font-display text-heading font-light text-stone sm:w-20">
-                  {step.number}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="flex flex-col gap-2 sm:max-w-xl">
                   <h2 className="font-display text-heading-sm font-light text-ink">{step.name}</h2>
@@ -41,10 +39,7 @@ export default function HowWeWorkPage() {
         </Container>
       </section>
 
-      <ClosingCTA
-        title="Ready to start with a conversation?"
-        subtitle="The first step is simply understanding your business. Tell us where you are today."
-      />
+      <ClosingCTA lang={lang} title={t.cta.title} subtitle={t.cta.subtitle} />
     </>
   );
 }
